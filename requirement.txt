@@ -1,0 +1,3 @@
+jupyturtle
+notebook
+ipykernel
