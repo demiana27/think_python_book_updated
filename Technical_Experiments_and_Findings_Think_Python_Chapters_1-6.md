@@ -43,7 +43,34 @@ Reassigning `x` later does not change `y`. This helped me understand
 variable assignment and how Python handles immutable objects such as
 integers.
 
-### Experiment 2: Arithmetic Operators
+### Experiment 2: Mutable Objects, Aliasing, and Mutation
+
+Tested how two variables behave when they refer to the same mutable list object.
+
+```python
+numbers = [10, 20, 30]
+other = numbers
+
+other.append(40)
+
+print(numbers)
+print(other)
+```
+
+**Output:**
+
+```text
+[10, 20, 30, 40]
+[10, 20, 30, 40]
+```
+
+**Finding:** Assigning `numbers` to `other` does not create a separate copy of the list. Both variables refer to the same list object in memory. Therefore, when I modify the list using `other.append(40)`, the change is also visible through `numbers`.
+
+This demonstrates **aliasing**, where multiple variable names refer to the same object, and **mutation**, where the contents of a mutable object are modified without creating a new object.
+
+Unlike integers, lists are mutable objects, which means their contents can be changed after creation.
+
+### Experiment 3: Arithmetic Operators
 
 Tested different arithmetic operators:
 
@@ -359,6 +386,47 @@ def sierpinski(length, depth):
         right(60)
 ```
 
+### Experiment 16: Recursive Drawing and Manual Recursion Tracing
+
+Implemented a recursive drawing function that creates a branching pattern.
+
+```python
+def draw(length):
+    angle = 50
+    factor = 0.6
+
+    if length > 5:
+        forward(length)
+        left(angle)
+        draw(factor * length)
+        right(2 * angle)
+        draw(factor * length)
+        left(angle)
+        back(length)
+```
+
+**Manual Recursion Trace:**
+
+I used `draw(10)` to manually trace the recursive calls because a smaller initial value makes the execution easier to follow.
+
+The first call generates two recursive calls, each with a length multiplied by `0.6`.
+
+```text
+draw(10)
+    draw(6)
+        draw(3.6)  -> Base case
+        draw(3.6)  -> Base case
+    draw(6)
+        draw(3.6)  -> Base case
+        draw(3.6)  -> Base case
+```
+
+**Finding:** Each call to `draw()` creates two smaller recursive calls. The length is multiplied by `0.6` at every level until it becomes less than or equal to `5`. At that point, the condition becomes false, and the recursive drawing block is skipped.
+
+I used `draw(10)` for understanding and tracing the recursive execution, while `draw(90)` was used to observe the complete visual drawing.
+
+This experiment helped me understand the recursive call structure and how Python returns to the previous function call after a deeper recursive call finishes.
+
 **Finding:** The Sierpinski triangle demonstrates how recursive calls
 can generate fractal patterns. Each level creates three smaller
 triangles, and the depth controls how many times the process repeats.
@@ -479,22 +547,22 @@ cases.
 The practical exercises across Chapters 1--6 helped establish the
 following technical understanding:
 
-1.  **Program Execution:** Understanding how Python evaluates
-    expressions, executes statements, and manages function calls.
-2.  **Data Handling:** Working with variables, data types, conversions,
-    and user input.
-3.  **Function Design:** Creating reusable functions with parameters and
-    meaningful return values.
-4.  **Problem Decomposition:** Breaking larger problems into smaller,
-    manageable functions.
-5.  **Boolean Logic:** Using conditions and logical operators to make
-    decisions.
-6.  **Recursion:** Solving problems through smaller versions of the same
-    problem and identifying appropriate base cases.
-7.  **Debugging:** Identifying syntax, runtime, and logical errors
-    through testing and observation.
-8.  **Incremental Development:** Building solutions gradually, testing
-    each change, and improving the implementation step by step.
+1. **Program Execution:** Understanding how Python evaluates
+   expressions, executes statements, and manages function calls.
+2. **Data Handling:** Working with variables, data types, conversions,
+   and user input.
+3. **Function Design:** Creating reusable functions with parameters and
+   meaningful return values.
+4. **Problem Decomposition:** Breaking larger problems into smaller,
+   manageable functions.
+5. **Boolean Logic:** Using conditions and logical operators to make
+   decisions.
+6. **Recursion:** Solving problems through smaller versions of the same
+   problem and identifying appropriate base cases.
+7. **Debugging:** Identifying syntax, runtime, and logical errors
+   through testing and observation.
+8. **Incremental Development:** Building solutions gradually, testing
+   each change, and improving the implementation step by step.
 
 ## Conclusion
 
